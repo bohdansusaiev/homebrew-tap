@@ -1,6 +1,6 @@
-name: Newest Echium
+name: Newest Fonola
 
-# Copies the cask that each Echium release comes with. Once a day, or by hand right after a release.
+# Copies the cask that each Fonola release comes with. Once a day, or by hand right after a release.
 on:
   schedule:
     - cron: '17 6 * * *'
@@ -15,11 +15,14 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: |
-          curl -fsSL https://github.com/bohdansusaiev/echium/releases/latest/download/echium.rb -o Casks/echium.rb
-          grep -q '^cask "echium" do' Casks/echium.rb
+          url=https://github.com/bohdansusaiev/fonola/releases/latest/download/fonola.rb
+          # 0.2.0, from before the new name, came without one.
+          curl -fsSL "$url" -o /dev/null || { echo "The latest release has no fonola.rb"; exit 0; }
+          curl -fsSL "$url" -o Casks/fonola.rb
+          grep -q '^cask "fonola" do' Casks/fonola.rb
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add Casks/echium.rb
+          git add Casks/fonola.rb
           git diff --staged --quiet && exit 0
-          git commit -m "Echium $(sed -n 's/^  version "\(.*\)"/\1/p' Casks/echium.rb)"
+          git commit -m "Fonola $(sed -n 's/^  version "\(.*\)"/\1/p' Casks/fonola.rb)"
           git push
