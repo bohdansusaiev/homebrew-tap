@@ -1,9 +1,9 @@
 cask "fonola" do
   arch arm: "apple-silicon", intel: "intel"
 
-  version "0.3.0"
-  sha256 arm:   "8d7137359afa6327e0739e15d89be984e956398939581666a2b0b7e37c258ff7",
-         intel: "5f7d241f322d5b3b8fb961bb0317b76623d359e3aef1a875f9ab7dc0ebf200cc"
+  version "1.0.0"
+  sha256 arm:   "65ca0804ef39e09a7a72f65fb7ea0f3ce91426eebbcf31d44a2a9fc404abcfa8",
+         intel: "ce72538a4e2d45370b20fe05b714cc2a4545b99dbf5375cc886021b9fcfbb131"
 
   url "https://github.com/bohdansusaiev/fonola/releases/download/v#{version}/fonola-v#{version}-#{arch}.dmg"
   name "Fonola"
